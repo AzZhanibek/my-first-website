@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Counter-Strike 2 Showcase</title>
+  <meta name="theme-color" content="#1a1a1a">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --panel: #1e1e1e;
+      --muted: rgba(255,255,255,0.75);
+      --accent: #f0a500;
+      --accent-2: #ffcc00;
+      --glass: rgba(255,255,255,0.03);
+      --max-width: 1200px;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100%; margin: 0; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: #0f0f11; color: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none }
+    .container { width: 94%; max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header { position: fixed; left: 0; right: 0; top: 0; z-index: 60; background: var(--panel); border-bottom:1px solid rgba(255,255,255,0.05); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { font-weight: 700; color: var(--accent); font-size: 22px; letter-spacing: 0.5px; }
+    .logo-accent { color: var(--accent-2); }
+    .nav { display: flex; gap: 18px; align-items: center; }
+    .nav-link { color: var(--muted); padding: 8px 10px; border-radius: 8px; transition: all .18s; }
+    .nav-link:hover { color: #fff; transform: translateY(-2px); }
+    .cta { background: var(--accent); color: #0f0f11; padding: 9px 14px; border-radius: 10px; font-weight: 700; }
+
+    .burger { display: none; background: transparent; border: 0; padding: 8px; border-radius: 8px; }
+    .burger span { display: block; width: 22px; height: 2px; background: var(--muted); margin: 4px 0; transition: all .18s; }
+
+    /* HERO */
+    .hero { padding: 120px 0 60px; position: relative; overflow: hidden; background: url('https://via.placeholder.com/1920x1080/111111/444444?text=CS2+Background') center/cover no-repeat; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 480px; gap: 36px; align-items: center; }
+    .kicker { display: inline-block; background: rgba(240,165,0,0.2); color: var(--accent); padding: 6px 10px; border-radius: 999px; font-weight: 600; margin-bottom:12px; }
+    .title { font-size:48px; line-height:1.1; margin:6px 0 18px; font-weight:800; text-shadow: 0 4px 30px rgba(0,0,0,0.7); }
+    .lead { color: var(--muted); font-weight:500; margin-bottom:22px; max-width:640px; }
+
+    .buttons { display: flex; gap:12px; align-items:center; margin-bottom:18px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-weight:600; text-align:center; }
+    .btn-primary { background: var(--accent); color: #0f0f11; }
+    .btn-ghost { border:1px solid rgba(255,255,255,0.05); color: var(--muted); }
+
+    .visual-card { display:flex; justify-content:center; align-items:center; padding:28px; }
+    .visual { width:100%; height:auto; max-width:100%; }
+    .floating { transform: translateY(-18px); animation:float 6s ease-in-out infinite; }
+
+    .feature-list { display:flex; gap:12px; margin-top:22px; }
+    .feature { display:flex; flex-direction:column; align-items:flex-start; gap:6px; background: transparent; padding:6px 0; }
+    .feature h4 { margin:0; color: var(--accent); }
+    .feature .muted { color: var(--muted); font-size:14px; }
+
+    /* Sections */
+    .section { padding:80px 0; background-color: var(--bg); }
+    .section-title { font-size:32px; margin-bottom:8px; color: var(--accent); }
+    .section-lead { color: var(--muted); margin-bottom:20px; }
+
+    .cards-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:18px; }
+    .card { background: var(--panel); padding:20px; border-radius:14px; border:1px solid rgba(255,255,255,0.05); box-shadow:0 10px 30px rgba(0,0,0,0.7); }
+    .card h3 { margin-top:0; color: var(--accent); }
+
+    .reveal { opacity:0; transform: translateY(14px); transition: all .6s cubic-bezier(.2,.9,.2,1); }
+    .reveal.visible { opacity:1; transform: translateY(0); }
+
+    .about-grid { display:grid; grid-template-columns:480px 1fr; gap:28px; align-items:start; }
+    .about-list { margin-top:12px; padding-left:18px; list-style: disc; }
+    .small-card { margin-bottom:16px; }
+
+    .contact-grid { display:grid; grid-template-columns:1fr 360px; gap:20px; align-items:start; margin-top:18px; }
+    .contact-form .field { margin-bottom:12px; }
+    .field label { display:block; margin-bottom:6px; font-size:13px; color:var(--muted); }
+    .field input, .field textarea { width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.07); background: transparent; color:#fff; font-size:15px; }
+    .field textarea { min-height:120px; resize:vertical; }
+    .form-actions { display:flex; gap:12px; margin-top:10px; }
+    .feedback { margin-top:12px; color: var(--muted); font-size:14px; }
+    .contact-info .social-row { display:flex; gap:10px; margin-top:12px; }
+    .social { padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); font-weight:600; color: var(--muted); }
+
+    .site-footer { border-top:1px solid rgba(255,255,255,0.05); padding:28px 0; margin-top:40px; background: #0f0f11; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .footer-inner .muted { color: rgba(255,255,255,0.6); }
+
+    @keyframes float {
+      0% { transform: translateY(-10px); }
+      50% { transform: translateY(6px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* Responsive */
+    @media (max-width:1100px) {
+      .cards-grid { grid-template-columns:repeat(2,1fr); }
+      .about-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .hero-grid { grid-template-columns:1fr 360px; }
+    }
+    @media (max-width:780px) {
+      .nav { display: none; }
+      .burger { display: block; }
+      .hero-grid { grid-template-columns:1fr; }
+      .floating { margin: 18px auto 0; display: block; }
+      .cards-grid { grid-template-columns:1fr; }
+    }
+    .nav-open { display:flex; flex-direction: column; gap:12px; padding:12px; background: var(--panel); position: absolute; top:64px; right:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="logo" href="#">CS2<span class="logo-accent">Showcase</span></a>
+      <nav class="nav" id="nav">
+        <a class="nav-link" href="#home">Главная</a>
+        <a class="nav-link" href="#maps">Карты</a>
+        <a class="nav-link" href="#tournaments">Турниры</a>
+        <a class="nav-link" href="#about">О игре</a>
+        <a class="cta" href="#contact">Связаться</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">Counter-Strike 2</span>
+        <h1 class="title">Эпоха нового этапа CS2:<br>графика, физика, командная игра</h1>
+        <p class="lead">CS2 — официальный наследник CS:GO от Valve. Улучшения в производительности, рендеринг частиц, динамическое освещение — всё это новая эволюция шутеров.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#about">Узнать больше</a>
+          <a class="btn btn-ghost" href="#tournaments">Турниры</a>
+        </div>
+      </div>
+      <div class="visual-card">
+        <img class="visual floating" src="https://cdn.fastly.steamstatic.com/apps/csgo/images/csgo_react/social/cs2.jpg" 
+alt = "CS2 Logo">
+      </div>
+    </div>
+  </section>
+
+  <section id="maps" class="section">
+    <div class="container">
+      <h2 class="section-title">Известные карты CS2</h2>
+      <p class="section-lead">Классические и новые карты, где проходят турниры и где тренируются игроки всего мира.</p>
+      <div class="cards-grid">
+        <article class="card reveal">
+          <h3>Dust II</h3>
+          <p class="muted">Одна из самых популярных карт. Баланс, простота и высокая конкуренция. Идеально подходит для начинающих.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Nuke</h3>
+          <p class="muted">Бой в закрытых помещениях, вертикальность и тактические позиции делают её сложной для обеих команд.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Inferno</h3>
+          <p class="muted">Узкие проходы, яркие углы, необходимость командной работы и отличной коммуникации.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Mirage</h3>
+          <p class="muted">Любимец профессионалов, баланс атакующих и защищающихся на всех уровнях игры.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tournaments" class="section">
+    <div class="container">
+      <h2 class="section-title">Крупные турниры CS2</h2>
+      <p class="section-lead">Соревнования, которые задают темп и культуру киберспорта.</p>
+      <div class="cards-grid">
+        <article class="card reveal"><h3>ESL Pro League</h3><p class="muted">Одно из самых престижных лиг по всему миру. Сезоны проходят регулярно.</p></article>
+        <article class="card reveal"><h3>PGL Major</h3><p class="muted">Крупнейший турнир CS2 с самыми сильными командами и большими призовыми фондам.</p></article>
+        <article class="card reveal"><h3>IEM (Intel Extreme Masters)</h3><p class="muted">Серии турниров, охватывающие разные регионы — Европа, Америка, Азия.</p></article>
+        <article class="card reveal"><h3>BLAST Premier</h3><p class="muted">Шоу-турнир и турнирная сетка с захватывающими матчами в конце сезона.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="card reveal">
+        <h2>О Counter-Strike 2</h2>
+        <p class="muted">Counter-Strike 2 (CS2) — командный сетевой шутер от Valve, выпущенный в 2023 году, обновление CS:GO, включающее новый рендеринг, физику, систему звуков, освещение и улучшенную производительность. Игра поддерживает классические режимы: Bomb Defusal, Hostage Rescue, Deathmatch; также новые улучшения движка и графики.</p>
+        <ul class="about-list">
+          <li>Динамическое освещение и тени</li>
+          <li>Обновленные аудиоэффекты и отдача оружия</li>
+          <li>Поддержка Workshop и модификаций</li>
+          <li>Глобальные обновления карт и производительности</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card small-card reveal"><h3>Режимы игры</h3><p class="muted">Bomb Defusal, Competitive, Casual, Deathmatch и другие — выбирай формат по настроению.</p></div>
+        <div class="card small-card reveal"><h3>Community & Workshop</h3><p class="muted">Карта-мастерские, пользовательский контент, картины и моды.</p></div>
+      </div>
+    </div>
+  </section>
+
+ <section id="contact" class="section">
+  <div class="container">
+    <h2 class="title">Связаться с нами</h2>
+    <p class="lead">Если хочешь обсудить Counter-Strike 2, турниры или просто поиграть — напиши нам прямо в WhatsApp!</p>
+    <div class="contact-form">
+      <div class="field">
+        <label>Наш WhatsApp:</label>
+        <a href="https://wa.me/77073955264" target="_blank" class="cta">+7 707 395 5264 — Написать в WhatsApp</a>
+      </div>
+      <div class="field">
+        <label>Или оставь сообщение:</label>
+        <textarea placeholder="Ваше сообщение..."></textarea>
+      </div>
+      <button class="submit">Отправить</button>
+    </div>
+  </div>
+</section>
+
+
+  <footer class="site-footer"><div class="container footer-inner"><p class="muted">© <span id="year"></span>.</p></div></footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const burger=document.getElementById('burger');
+      const nav=document.getElementById('nav');
+      const year=document.getElementById('year');
+      const reveals=document.querySelectorAll('.reveal');
+      const form=document.getElementById('contactForm');
+      const fb=document.getElementById('formFeedback');
+      year.textContent=new Date().getFullYear();
+      burger.onclick=()=>{nav.classList.toggle('nav-open');};
+      document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{
+        const target=document.querySelector(a.getAttribute('href'));
+        if(target){e.preventDefault();
+          window.scrollTo({top:target.offsetTop-70,behavior:'smooth'});
+          nav.classList.remove('nav-open');
+        }
+      });
+      if('IntersectionObserver' in window){
+        const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.1});
+        reveals.forEach(el=>io.observe(el));
+      } else reveals.forEach(el=>el.classList.add('visible'));
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const n=name.value.trim(), em=email.value.trim(), m=message.value.trim();
+        if(!n||!em||!m){
+          fb.textContent='Пожалуйста, заполните все поля.';
+          return;
+        }
+        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)){
+          fb.textContent='Введите корректный email.';
+          return;
+        }
+        fb.textContent='Спасибо! Сообщение отправлено.';
+        form.reset();
+        setTimeout(()=>fb.textContent='',4000);
+      };
+    });
+  </script>
+</body>
+</html>
